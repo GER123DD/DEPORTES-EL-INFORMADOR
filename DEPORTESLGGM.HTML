@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deportes</title>
+    <style>
+
+/* Submenú para la sección Otros */
+.submenu-otros { text-align: center; margin-bottom: 20px; background: #222; padding: 10px; border-radius: 8px; }
+.btn-otro { cursor: pointer; padding: 8px 12px; margin: 5px; border-radius: 4px; border: none; background: #444; color: white; font-weight: bold; }
+.btn-otro.active { background: #e63946; }
+.contenido-otro { display: none; }
+
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background-color: #f4f4f4; }
+        header { background: #1a1a1a; color: white; padding: 1rem; text-align: center; }
+        nav { background: #333; padding: 0.5rem; text-align: center; }
+        nav button { background: none; border: none; color: white; margin: 0 15px; font-weight: bold; cursor: pointer; font-size: 1rem; }
+        nav button:hover { color: #e63946; }
+        .container { padding: 20px; max-width: 1200px; margin: auto; }
+        .seccion-deporte { display: none; }
+        .activa { display: block; }
+        .grid-noticias { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; margin-top: 20px; }
+        .nota-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .nota-card img { width: 100%; height: 180px; object-fit: cover; }
+        .nota-card-content { padding: 15px; }
+        .nota-categoria { color: #e63946; font-size: 0.75rem; text-transform: uppercase; font-weight: bold; display: block; margin-bottom: 8px; }
+        .card-futbol { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .liga-layout { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+        .col-resultados { flex: 2; min-width: 350px; }
+        .col-tabla-mini { flex: 1; min-width: 280px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #1a1a1a; color: white; }
+        .marcador { font-weight: bold; color: #e63946; text-align: center; width: 80px; }
+        .fecha { background: #eee; font-weight: bold; }
+        .mini-tabla { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; background: white; font-size: 0.75rem; }
+        .mini-tabla th, .mini-tabla td { padding: 5px 3px; text-align: center; border-bottom: 1px solid #eee; }
+        .mini-tabla th { background: #fff; color: #666; font-size: 0.65rem; }
+        .text-blue { text-align: left !important; padding-left: 8px; color: #0056b3; font-weight: 500; }
+        .pts-bold { font-weight: bold; color: #000; }
+        .titulo-mini { padding: 8px; font-weight: bold; border-bottom: 1px solid #eee; font-size: 0.85rem; }
+        .submenu-ligas { text-align: center; margin-bottom: 20px; background: #222; padding: 10px; border-radius: 8px; }
+        .btn-liga { cursor: pointer; padding: 8px 12px; margin: 5px; border-radius: 4px; border: none; background: #444; color: white; font-weight: bold; }
+        .btn-liga.active { background: #e63946; }
+    </style>
+</head>
+<body>
+
+
+
+
+
+
+<header><h1>DEPORTES</h1></header>
+
+<nav>
+    <button onclick="mostrarDeporte('inicio')">Inicio</button>
+    <button onclick="mostrarDeporte('futbol')">Fútbol</button>
+    <button onclick="mostrarDeporte('otros')">Otros</button>
+</nav>
+
+
+
+
+<div class="container">
+    <div id="inicio" class="seccion-deporte activa">
+        <h2>Noticias Destacadas</h2>
+        <div class="grid-noticias">
+            <article class="nota-card">
+                <img src="https://a.espncdn.com/combiner/i?img=%2Fphoto%2F2025%2F0320%2Fr1466748_1296x729_16%2D9.jpg&w=570&format=jpg">
+                <div class="nota-card-content">
+                    <span class="nota-categoria">Copa Mundial 2026</span>
+                    <h3>Los clasificados al Mundial 2026</h3>
+                    <p>Serán 48 selecciones presentes en la cita mundialista de 2026.</p>
+                </div>
+
+            </article>
+            <article class="nota-card">
+                <img src="https://a1.espncdn.com/combiner/i?img=%2Fphoto%2F2025%2F1118%2Fr1577227_1296x729_16%2D9.jpg&w=570&format=jpg">
+                <div class="nota-card-content">
+                    <span class="nota-categoria">Selección Mexicana</span>
+                    <h3>Ochoa y Chivas en la lista de Aguirre</h3>
+                    <p>Análisis de la convocatoria final para la Nations League.</p>
+                </div>
+            </article>
+
+ <!-- Nota 3: Real Madrid -->
+        <article class="nota-card">
+            <img src="https://a4.espncdn.com/combiner/i?img=%2Fphoto%2F2026%2F0501%2Fr1652036_1296x729_16%2D9.jpg&w=570&format=jpg" alt="Entrenador Real Madrid">
+            <div class="nota-card-content">
+                <span class="nota-categoria">Fichajes</span>
+                <h3>Valdano define cómo debe ser el entrenador del Real Madrid: "Fuerte"</h3>
+                <p>Pochettino, Mourinho y Klopp son algunos de los nombres que se manejan para llegar al banquillo blanco.</p>
+            </div>
+        </article>
+
+        <!-- Nota 4: Lesión Mendy -->
+        <article class="nota-card">
+            <img src="https://a.espncdn.com/combiner/i?img=%2Fphoto%2F2026%2F0504%2Fr1653385_1296x729_16%2D9.jpg&w=570&format=jpg" alt="Lesión Mendy">
+            <div class="nota-card-content">
+                <span class="nota-categoria">Parte Médico</span>
+                <h3>Mendy, hasta cinco meses de baja</h3>
+                <p>El defensa francés sufre una lesión en el tendón del recto femoral de la pierna derecha que lo alejará de las canchas.</p>
+            </div>
+        </article>
+
+        </div>
+    </div>
+
+
+
+
+    <div id="futbol" class="seccion-deporte">
+        <div class="submenu-ligas">
+            <button class="btn-liga active" onclick="filtrarLiga('liga-mx', this)">Liga MX</button>
+            <button class="btn-liga" onclick="filtrarLiga('la-liga', this)">La Liga</button>
+            <button class="btn-liga" onclick="filtrarLiga('premier', this)">Premier League</button>
+            <button class="btn-liga" onclick="filtrarLiga('ligue-1', this)">Ligue 1</button>
+        </div>
+
+
+
+        <!-- LIGA MX COMPLETA --><div id="liga-mx" 
+<div id="liga-mx" class="card-futbol tabla-contenido" style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: flex-start; background: none; box-shadow: none;">
+    
+    <div style="flex: 1; min-width: 350px; max-width: 450px; background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.2); font-family: Roboto, Arial, sans-serif; overflow: hidden;">
+        <h2 style="font-size: 1.1rem; padding: 15px; margin: 0; border-bottom: 1px solid #eee; color: #202124;">Liguilla Clausura 2026</h2>
+        <table style="width: 100%; border-collapse: collapse;">
+            <tbody>
+                <tr class="fecha"><td colspan="2" style="background: #f8f9fa; padding: 8px 15px; font-size: 0.8rem; color: #70757a; border-top: 1px solid #eee;">Sábado, 16 de Mayo, 2026 (Semifinal Vuelta)</td></tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px 15px;">
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <div style="display: flex; align-items: center; gap: 10px;"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/219.png&w=64" width="22"><span>Guadalajara</span></div>
+                            <div style="display: flex; align-items: center; gap: 10px;"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/218.png&w=64" width="22"><span style="font-weight: bold;">Cruz Azul</span></div>
+                        </div>
+                    </td>
+                    <td style="padding: 10px 15px; text-align: right; width: 80px;"><div style="display: flex; flex-direction: column; gap: 8px; font-weight: bold;"><span>1</span><span>2</span><small style="color: #70757a; font-size: 0.7rem; font-weight: normal;">Global 3-4</small></div></td>
+                </tr>
+
+                <tr class="fecha"><td colspan="2" style="background: #f8f9fa; padding: 8px 15px; font-size: 0.8rem; color: #70757a;">Jueves, 14 de Mayo, 2026 (Semifinal Ida)</td></tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px 15px;">
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <div style="display: flex; align-items: center; gap: 10px;"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/234.png&w=64" width="22"><span style="font-weight: bold;">Pachuca</span></div>
+                            <div style="display: flex; align-items: center; gap: 10px;"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/233.png&w=64" width="22"><span>Pumas UNAM</span></div>
+                        </div>
+                    </td>
+                    <td style="padding: 10px 15px; text-align: right;"><div style="display: flex; flex-direction: column; gap: 8px; font-weight: bold;"><span>1</span><span>0</span></div></td>
+                </tr>
+
+                <tr class="fecha"><td colspan="2" style="background: #f8f9fa; padding: 8px 15px; font-size: 0.8rem; color: #70757a;">Miércoles, 13 de Mayo, 2026 (Semifinal Ida)</td></tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px 15px;">
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <div style="display: flex; align-items: center; gap: 10px;"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/218.png&w=64" width="22"><span>Cruz Azul</span></div>
+                            <div style="display: flex; align-items: center; gap: 10px;"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/219.png&w=64" width="22"><span>Guadalajara</span></div>
+                        </div>
+                    </td>
+                    <td style="padding: 10px 15px; text-align: right;"><div style="display: flex; flex-direction: column; gap: 8px; font-weight: bold;"><span>2</span><span>2</span></div></td>
+                </tr>
+
+                <tr class="fecha"><td colspan="2" style="background: #f8f9fa; padding: 8px 15px; font-size: 0.8rem; color: #70757a; border-top: 1px solid #eee;">10 de Mayo, 2026 (Cuartos Vuelta)</td></tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px 15px;">
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <div style="display: flex; align-items: center; gap: 10px;"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/234.png&w=64" width="22"><span>Pachuca</span></div>
+                            <div style="display: flex; align-items: center; gap: 10px;"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/223.png&w=64" width="22"><span>Toluca</span></div>
+                        </div>
+                    </td>
+                    <td style="padding: 10px 15px; text-align: right;"><div style="display: flex; flex-direction: column; gap: 8px; font-weight: bold;"><span>2</span><span>0</span><small style="display:block; font-weight:normal; font-size:0.7rem;">Global 3-0</small></div></td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px 15px;">
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <div style="display: flex; align-items: center; gap: 10px;"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/233.png&w=64" width="22"><span>Pumas UNAM</span></div>
+                            <div style="display: flex; align-items: center; gap: 10px;"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/227.png&w=64" width="22"><span>América</span></div>
+                        </div>
+                    </td>
+                    <td style="padding: 10px 15px; text-align: right;"><div style="display: flex; flex-direction: column; gap: 8px; font-weight: bold;"><span>3</span><span>3</span><small style="display:block; font-weight:normal; font-size:0.7rem;">Global 6-6</small></div></td>
+                </tr>
+
+                <tr class="fecha"><td colspan="2" style="background: #f8f9fa; padding: 8px 15px; font-size: 0.8rem; color: #70757a;">9 de Mayo, 2026 (Cuartos Vuelta)</td></tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px 15px;">
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <div style="display: flex; align-items: center; gap: 10px;"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/219.png&w=64" width="22"><span>Guadalajara</span></div>
+                            <div style="display: flex; align-items: center; gap: 10px;"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/232.png&w=64" width="22"><span>Tigres</span></div>
+                        </div>
+                    </td>
+                    <td style="padding: 10px 15px; text-align: right;"><div style="display: flex; flex-direction: column; gap: 8px; font-weight: bold;"><span>2</span><span>0</span><small style="display:block; font-weight:normal; font-size:0.7rem;">Global 3-3</small></div></td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px 15px;">
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <div style="display: flex; align-items: center; gap: 10px;"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/218.png&w=64" width="22"><span>Cruz Azul</span></div>
+                            <div style="display: flex; align-items: center; gap: 10px;"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/216.png&w=64" width="22"><span>Atlas</span></div>
+                        </div>
+                    </td>
+                    <td style="padding: 10px 15px; text-align: right;"><div style="display: flex; flex-direction: column; gap: 8px; font-weight: bold;"><span>1</span><span>0</span><small style="display:block; font-weight:normal; font-size:0.7rem;">Global 4-2</small></div></td>
+                </tr>
+
+                <tr class="fecha"><td colspan="2" style="background: #f8f9fa; padding: 8px 15px; font-size: 0.8rem; color: #70757a;">3 de Mayo, 2026 (Cuartos Ida)</td></tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px 15px;"><div style="display:flex; flex-direction:column; gap:8px;"><span>América</span><span>Pumas UNAM</span></div></td>
+                    <td style="padding: 10px 15px; text-align: right; font-weight: bold;"><div style="display:flex; flex-direction:column; gap:8px;"><span>3</span><span>3</span></div></td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px 15px;"><div style="display:flex; flex-direction:column; gap:8px;"><span>Toluca</span><span>Pachuca</span></div></td>
+                    <td style="padding: 10px 15px; text-align: right; font-weight: bold;"><div style="display:flex; flex-direction:column; gap:8px;"><span>0</span><span>1</span></div></td>
+                </tr>
+                <tr class="fecha"><td colspan="2" style="background: #f8f9fa; padding: 8px 15px; font-size: 0.8rem; color: #70757a;">2 de Mayo, 2026 (Cuartos Ida)</td></tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px 15px;"><div style="display:flex; flex-direction:column; gap:8px;"><span>Tigres</span><span>Guadalajara</span></div></td>
+                    <td style="padding: 10px 15px; text-align: right; font-weight: bold;"><div style="display:flex; flex-direction:column; gap:8px;"><span>3</span><span>1</span></div></td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px 15px;"><div style="display:flex; flex-direction:column; gap:8px;"><span>Atlas</span><span>Cruz Azul</span></div></td>
+                    <td style="padding: 10px 15px; text-align: right; font-weight: bold;"><div style="display:flex; flex-direction:column; gap:8px;"><span>2</span><span>3</span></div></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="flex: 1; min-width: 320px; max-width: 450px;">
+        <div class="mini-tabla" style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.2); overflow: hidden;">
+            <div class="titulo-mini" style="background: #1a1a1a; color: white; padding: 12px; font-weight: bold; text-align: center;">Tabla General de Puntos</div>
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                <thead style="background: #eee;">
+                    <tr><th style="padding: 10px; text-align: left;" class="text-blue">EQUIPO</th><th>PJ</th><th>DIF</th><th style="padding: 10px;">PTS</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">Pumas UNAM</td><td>17</td><td>+17</td><td class="pts-bold">36</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">Guadalajara</td><td>17</td><td>+16</td><td class="pts-bold">36</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">Cruz Azul</td><td>17</td><td>+13</td><td class="pts-bold">33</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">Pachuca</td><td>17</td><td>+6</td><td class="pts-bold">31</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">Toluca</td><td>17</td><td>+12</td><td class="pts-bold">30</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">Atlas</td><td>17</td><td>-2</td><td class="pts-bold">26</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">Tigres UANL</td><td>17</td><td>+10</td><td class="pts-bold">25</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">América</td><td>17</td><td>+3</td><td class="pts-bold">25</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">Tijuana</td><td>17</td><td>+2</td><td class="pts-bold">23</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">León</td><td>17</td><td>-10</td><td class="pts-bold">22</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">Querétaro</td><td>17</td><td>-4</td><td class="pts-bold">20</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">FC Juarez</td><td>17</td><td>-6</td><td class="pts-bold">19</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">Monterrey</td><td>17</td><td>-2</td><td class="pts-bold">18</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">Atlético de San Luis</td><td>17</td><td>-3</td><td class="pts-bold">18</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">Necaxa</td><td>17</td><td>-6</td><td class="pts-bold">18</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">Mazatlán FC</td><td>17</td><td>-15</td><td class="pts-bold">15</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">Puebla</td><td>17</td><td>-13</td><td class="pts-bold">13</td></tr>
+                    <tr><td style="padding: 8px 10px;" class="text-blue">Santos</td><td>17</td><td>-18</td><td class="pts-bold">12</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+        <!-- LA LIGA COMPLETA -->
+        <div id="la-liga" class="card-futbol tabla-contenido" style="display:none;">
+            <div class="liga-layout">
+                <div class="col-resultados">
+                     <h2>La Liga - España (Jornada 34)</h2>
+                    <table>
+                        <thead><tr><th>Encuentro</th><th>Resultado</th></tr></thead>
+                        <tbody>
+                            <tr class="fecha"><td colspan="2">Viernes, 1 de Mayo</td></tr>
+                            <tr><td>Girona FC vs. RCD Mallorca</td><td class="marcador">0 - 1</td></tr>
+                            <tr class="fecha"><td colspan="2">Sábado, 2 de Mayo</td></tr>
+                            <tr><td>Villarreal CF vs. Levante UD</td><td class="marcador">5 - 1</td></tr>
+                            <tr><td>Valencia CF vs. Atlético de Madrid</td><td class="marcador">0 - 2</td></tr>
+                            <tr><td>Deportivo Alavés vs. Athletic Club</td><td class="marcador">2 - 4</td></tr>
+                            <tr><td>CA Osasuna vs. FC Barcelona</td><td class="marcador">1 - 2</td></tr>
+                            <tr class="fecha"><td colspan="2">Domingo, 3 de Mayo</td></tr>
+                            <tr><td>Celta vs. Elche CF</td><td class="marcador">3 - 1</td></tr>
+                            <tr><td>Getafe CF vs. Rayo Vallecano</td><td class="marcador">0 - 2</td></tr>
+                            <tr><td>Real Betis vs. Real Oviedo</td><td class="marcador">3 - 0</td></tr>
+                            <tr><td>RCD Espanyol vs. Real Madrid</td><td class="marcador">0 - 2</td></tr>
+                            <tr class="fecha"><td colspan="2">Lunes, 4 de Mayo</td></tr>
+                            <tr><td>Sevilla FC vs. Real Sociedad</td><td class="marcador">1 - 0</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-tabla-mini">
+                    <div class="mini-tabla">
+			<div class="titulo-mini">Posiciones La Liga</div>
+                        <table>
+                            <thead><tr><th class="text-blue">EQUIPO</th><th>PJ</th><th>DIF</th><th>PTS</th></tr></thead>
+                            <tbody>
+                                <tr><td class="text-blue">Barcelona</td><td>34</td><td>+58</td><td class="pts-bold">88</td></tr>
+                                <tr><td class="text-blue">Real Madrid</td><td>34</td><td>+39</td><td class="pts-bold">77</td></tr>
+                                <tr><td class="text-blue">Villarreal</td><td>34</td><td>+25</td><td class="pts-bold">68</td></tr>
+                                <tr><td class="text-blue">Atlético Madrid</td><td>34</td><td>+21</td><td class="pts-bold">63</td></tr>
+                                <tr><td class="text-blue">Real Betis</td><td>34</td><td>+11</td><td class="pts-bold">53</td></tr>
+                                <tr><td class="text-blue">Celta Vigo</td><td>34</td><td>+4</td><td class="pts-bold">47</td></tr>
+                                <tr><td class="text-blue">Getafe</td><td>34</td><td>-8</td><td class="pts-bold">44</td></tr>
+                                <tr><td class="text-blue">Athletic Club</td><td>34</td><td>-10</td><td class="pts-bold">44</td></tr>
+                                <tr><td class="text-blue">Real Sociedad</td><td>34</td><td>-1</td><td class="pts-bold">43</td></tr>
+                                <tr><td class="text-blue">Osasuna</td><td>34</td><td>-2</td><td class="pts-bold">42</td></tr>
+                                <tr><td class="text-blue">Rayo Vallecano</td><td>34</td><td>-6</td><td class="pts-bold">42</td></tr>
+                                <tr><td class="text-blue">Valencia</td><td>34</td><td>-13</td><td class="pts-bold">39</td></tr>
+                                <tr><td class="text-blue">Espanyol</td><td>34</td><td>-14</td><td class="pts-bold">39</td></tr>
+                                <tr><td class="text-blue">Elche</td><td>34</td><td>-8</td><td class="pts-bold">38</td></tr>
+                                <tr><td class="text-blue">Mallorca</td><td>34</td><td>-9</td><td class="pts-bold">38</td></tr>
+                                <tr><td class="text-blue">Girona</td><td>34</td><td>-15</td><td class="pts-bold">38</td></tr>
+                                <tr><td class="text-blue">Sevilla</td><td>34</td><td>-14</td><td class="pts-bold">37</td></tr>
+                                <tr><td class="text-blue">Alavés</td><td>34</td><td>-13</td><td class="pts-bold">36</td></tr>
+                                <tr><td class="text-blue">Levante</td><td>34</td><td>-17</td><td class="pts-bold">33</td></tr>
+                                <tr><td class="text-blue">Real Oviedo</td><td>34</td><td>-28</td><td class="pts-bold">28</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+        <!-- PREMIER LEAGUE COMPLETA -->
+        <div id="premier" class="card-futbol tabla-contenido" style="display:none;">
+            <div class="liga-layout">
+                <div class="col-resultados">
+                    <h2>Premier League - Inglaterra (Jornada 35)</h2>
+                    <table>
+                        <thead><tr><th>Encuentro</th><th>Resultado</th></tr></thead>
+                        <tbody>
+                            <tr class="fecha"><td colspan="2">Viernes, 1 de Mayo</td></tr>
+                            <tr><td>Leeds vs. Burnley</td><td class="marcador">3 - 1</td></tr>
+                            <tr class="fecha"><td colspan="2">Sábado, 2 de Mayo</td></tr>
+                            <tr><td>Brentford vs. West Ham</td><td class="marcador">3 - 0</td></tr>
+                            <tr><td>Newcastle vs. Brighton</td><td class="marcador">3 - 1</td></tr>
+                            <tr><td>Wolves vs. Sunderland</td><td class="marcador">1 - 1</td></tr>
+                            <tr><td>Arsenal vs. Fulham</td><td class="marcador">3 - 0</td></tr>
+                            <tr class="fecha"><td colspan="2">Domingo, 3 de Mayo</td></tr>
+                            <tr><td>Bournemouth vs. Crystal Palace</td><td class="marcador">3 - 0</td></tr>
+                            <tr><td>Manchester United vs. Liverpool</td><td class="marcador">3 - 2</td></tr>
+                            <tr><td>Aston Villa vs. Tottenham</td><td class="marcador">1 - 2</td></tr>
+                            <tr class="fecha"><td colspan="2">Lunes, 4 de Mayo</td></tr>
+                            <tr><td>Chelsea vs. Nottingham Forest</td><td class="marcador">1 - 3</td></tr>
+                            <tr><td>Everton vs. Manchester City</td><td class="marcador">3 - 3</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-tabla-mini">
+                    <div class="mini-tabla">
+ 			<div class="titulo-mini">Posiciones Premier League</div>
+                        <table>
+                            <thead><tr><th class="text-blue">EQUIPO</th><th>PJ</th><th>DIF</th><th>PTS</th></tr></thead>
+                            <tbody>
+                                <tr><td class="text-blue">Arsenal</td><td>35</td><td>+41</td><td class="pts-bold">76</td></tr>
+                                <tr><td class="text-blue">Man. City</td><td>34</td><td>+37</td><td class="pts-bold">71</td></tr>
+                                <tr><td class="text-blue">Man. United</td><td>35</td><td>+15</td><td class="pts-bold">64</td></tr>
+                                <tr><td class="text-blue">Liverpool</td><td>35</td><td>+12</td><td class="pts-bold">58</td></tr>
+                                <tr><td class="text-blue">Aston Villa</td><td>35</td><td>+4</td><td class="pts-bold">58</td></tr>
+                                <tr><td class="text-blue">Bournemouth</td><td>35</td><td>+3</td><td class="pts-bold">52</td></tr>
+                                <tr><td class="text-blue">Brentford</td><td>35</td><td>+6</td><td class="pts-bold">51</td></tr>
+                                <tr><td class="text-blue">Brighton</td><td>35</td><td>+7</td><td class="pts-bold">50</td></tr>
+                                <tr><td class="text-blue">Chelsea</td><td>35</td><td>+6</td><td class="pts-bold">48</td></tr>
+                                <tr><td class="text-blue">Everton</td><td>35</td><td>0</td><td class="pts-bold">48</td></tr>
+                                <tr><td class="text-blue">Fulham</td><td>35</td><td>-5</td><td class="pts-bold">48</td></tr>
+                                <tr><td class="text-blue">Sunderland</td><td>35</td><td>-9</td><td class="pts-bold">47</td></tr>
+                                <tr><td class="text-blue">Newcastle</td><td>35</td><td>-2</td><td class="pts-bold">45</td></tr>
+                                <tr><td class="text-blue">Leeds United</td><td>35</td><td>-5</td><td class="pts-bold">43</td></tr>
+                                <tr><td class="text-blue">Crystal Palace</td><td>34</td><td>-6</td><td class="pts-bold">43</td></tr>
+                                <tr><td class="text-blue">Nottingham Forest</td><td>35</td><td>-2</td><td class="pts-bold">42</td></tr>
+                                <tr><td class="text-blue">Tottenham</td><td>35</td><td>-9</td><td class="pts-bold">37</td></tr>
+                                <tr><td class="text-blue">West Ham</td><td>35</td><td>-19</td><td class="pts-bold">36</td></tr>
+                                <tr><td class="text-blue">Burnley</td><td>35</td><td>-36</td><td class="pts-bold">20</td></tr>
+                                <tr><td class="text-blue">Wolves</td><td>35</td><td>-38</td><td class="pts-bold">18</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+        <!-- LIGUE 1 COMPLETA -->
+        <div id="ligue-1" class="card-futbol tabla-contenido" style="display:none;">
+            <div class="liga-layout">
+                <div class="col-resultados">
+                    <h2>Ligue 1</h2>
+                    <table>
+                        <thead><tr><th>Encuentro</th><th>Resultado</th></tr></thead>
+                        <tbody>
+                            <tr class="fecha"><td colspan="2">Sábado, 2 de Mayo</td></tr>
+                            <tr><td>Nantes vs. Marsella</td><td class="marcador">3 - 0</td></tr>
+                            <tr><td>PSG vs. Lorient</td><td class="marcador">2 - 2</td></tr>
+                            <tr><td>Metz vs. Mónaco</td><td class="marcador">1 - 2</td></tr>
+                            <tr><td>Niza vs. Lens</td><td class="marcador">1 - 1</td></tr>
+                            <tr class="fecha"><td colspan="2">Domingo, 3 de Mayo</td></tr>
+                            <tr><td>Lille vs. Le Havre</td><td class="marcador">1 - 1</td></tr>
+                            <tr><td>París FC vs. Brest</td><td class="marcador">4 - 0</td></tr>
+                            <tr><td>Auxerre vs. Angers</td><td class="marcador">3 - 1</td></tr>
+                            <tr><td>Estrasburgo vs. Toulouse</td><td class="marcador">1 - 2</td></tr>
+                            <tr><td>Lyon vs. Rennes</td><td class="marcador">4 - 2</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-tabla-mini">
+                    <div class="mini-tabla">
+		    <div class="titulo-mini">Posiciones Ligue 1</div>
+                        <table>
+                            <thead><tr><th class="text-blue">EQUIPO</th><th>PJ</th><th>DIF</th><th>PTS</th></tr></thead>
+                            <tbody>
+                                <tr><td class="text-blue">Paris SG</td><td>31</td><td>+43</td><td class="pts-bold">70</td></tr>
+                                <tr><td class="text-blue">Lens</td><td>31</td><td>+28</td><td class="pts-bold">64</td></tr>
+                                <tr><td class="text-blue">Lyon</td><td>32</td><td>+18</td><td class="pts-bold">60</td></tr>
+                                <tr><td class="text-blue">Lille</td><td>32</td><td>+16</td><td class="pts-bold">58</td></tr>
+                                <tr><td class="text-blue">Rennes</td><td>32</td><td>+10</td><td class="pts-bold">56</td></tr>
+                                <tr><td class="text-blue">Mónaco</td><td>32</td><td>+8</td><td class="pts-bold">54</td></tr>
+                                <tr><td class="text-blue">Marseille</td><td>32</td><td>+15</td><td class="pts-bold">53</td></tr>
+                                <tr><td class="text-blue">Strasbourg</td><td>31</td><td>+9</td><td class="pts-bold">46</td></tr>
+                                <tr><td class="text-blue">Lorient</td><td>32</td><td>-5</td><td class="pts-bold">42</td></tr>
+                                <tr><td class="text-blue">Toulouse</td><td>32</td><td>0</td><td class="pts-bold">41</td></tr>
+                                <tr><td class="text-blue">Paris FC</td><td>32</td><td>-3</td><td class="pts-bold">41</td></tr>
+                                <tr><td class="text-blue">Brest</td><td>31</td><td>-10</td><td class="pts-bold">38</td></tr>
+                                <tr><td class="text-blue">Angers</td><td>32</td><td>-19</td><td class="pts-bold">34</td></tr>
+                                <tr><td class="text-blue">Le Havre</td><td>32</td><td>-13</td><td class="pts-bold">32</td></tr>
+                                <tr><td class="text-blue">Niza</td><td>32</td><td>-22</td><td class="pts-bold">31</td></tr>
+                                <tr><td class="text-blue">Auxerre</td><td>32</td><td>-13</td><td class="pts-bold">28</td></tr>
+                                <tr><td class="text-blue">Nantes</td><td>32</td><td>-22</td><td class="pts-bold">23</td></tr>
+                                <tr><td class="text-blue">Metz</td><td>32</td><td>-40</td><td class="pts-bold">16</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<div id="otros" class="seccion-deporte">
+    <!-- Submenú de Otros Deportes -->
+    <div class="submenu-otros">
+        <button class="btn-otro active" onclick="filtrarOtros('f1', this)">F1</button>
+        <button class="btn-otro" onclick="filtrarOtros('basquet', this)">Baloncesto</button>
+        <button class="btn-otro" onclick="filtrarOtros('nfl', this)">Fútbol Americano</button>
+    </div>
+
+
+
+
+    <!-- Contenido F1 -->
+    <div id="f1" class="card-futbol contenido-otro" style="display:block;">
+    <h1 style="color: #e63946; text-align: center;">Fórmula 1 - Temporada 2026</h1>
+
+    <!-- GRID DE INFORMACIÓN PRINCIPAL -->
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+        
+        <!-- 1. CAMPEONATO DE PILOTOS (Completo) -->
+        <div style="flex: 1; min-width: 350px;">
+            <h2 style="color: #e63946; border-bottom: 2px solid #e63946;">🏆 Campeonato de Pilotos</h2>
+            <div style="max-height: 500px; overflow-y: auto;">
+                <table style="font-size: 0.85em;">
+                    <thead style="position: sticky; top: 0; background: #e63946;">
+                        <tr><th>Pos</th><th>Piloto</th><th>PTS</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>🇮🇹 Kimi Antonelli</td><td>100</td></tr>
+                        <tr><td>2</td><td>🇬🇧 George Russell</td><td>80</td></tr>
+                        <tr><td>3</td><td>🇲🇨 Charles Leclerc</td><td>59</td></tr>
+                        <tr><td>4</td><td>🇬🇧 Lando Norris</td><td>51</td></tr>
+                        <tr><td>5</td><td>🇬🇧 Lewis Hamilton</td><td>51</td></tr>
+                        <tr><td>6</td><td>🇦🇺 Oscar Piastri</td><td>43</td></tr>
+                        <tr><td>7</td><td>🇳🇱 Max Verstappen</td><td>26</td></tr>
+                        <tr><td>8</td><td>🇬🇧 Oliver Bearman</td><td>17</td></tr>
+                        <tr><td>9</td><td>🇫🇷 Pierre Gasly</td><td>16</td></tr>
+                        <tr><td>10</td><td>🇳🇿 Liam Lawson</td><td>10</td></tr>
+                        <tr><td>11</td><td>🇦🇷 Franco Colapinto</td><td>7</td></tr>
+                        <tr><td>12</td><td>🇬🇧 Arvid Lindblad</td><td>4</td></tr>
+                        <tr><td>13</td><td>🇫🇷 Isack Hadjar</td><td>4</td></tr>
+                        <tr><td>14</td><td>🇪🇸 Carlos Sainz</td><td>4</td></tr>
+                        <tr><td>15</td><td>🇧🇷 Gabriel Bortoleto</td><td>2</td></tr>
+                        <tr><td>16</td><td>🇫🇷 Esteban Ocon</td><td>1</td></tr>
+                        <tr><td>17</td><td>🇹🇭 Alexander Albon</td><td>1</td></tr>
+                        <tr><td>18</td><td>🇩🇪 Nico Hülkenberg</td><td>0</td></tr>
+                        <tr><td>19</td><td>🇫🇮 Valtteri Bottas</td><td>0</td></tr>
+                        <tr><td>20</td><td>🇲🇽 Sergio Pérez</td><td>0</td></tr>
+                        <tr><td>21</td><td>🇪🇸 Fernando Alonso</td><td>0</td></tr>
+                        <tr><td>22</td><td>🇨🇦 Lance Stroll</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 2. CALENDARIO COMPLETO 2026 -->
+        <div style="flex: 2; min-width: 400px;">
+            <h2 style="color: #e63946; border-bottom: 2px solid #e63946;">📅 Calendario 2026</h2>
+            <div style="max-height: 500px; overflow-y: auto;">
+                <table style="font-size: 0.8em;">
+                    <thead style="position: sticky; top: 0; background: #333;">
+                        <tr><th>Fecha</th><th>Gran Premio</th><th>Ganador/Hora</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>5-7 Mar</td><td>🇦🇺 Australian GP</td><td>G. Russell</td></tr>
+                        <tr><td>12-15 Mar</td><td>🇨🇳 Chinese GP</td><td>K. Antonelli</td></tr>
+                        <tr><td>26-28 Mar</td><td>🇯🇵 Japanese GP</td><td>K. Antonelli</td></tr>
+                        <tr style="color: #777;"><td>10-12 Abr</td><td>🇧🇭 Bahrain GP</td><td>Cancelado</td></tr>
+                        <tr style="color: #777;"><td>17-19 Abr</td><td>🇸🇦 Saudi Arabian GP</td><td>Cancelado</td></tr>
+                        <tr><td>1-3 May</td><td>🇺🇸 Miami GP</td><td>K. Antonelli</td></tr>
+                        <tr style="background: rgba(230,57,70,0.2);"><td>22-24 May</td><td>🇨🇦 Canadian GP</td><td>2:00 PM</td></tr>
+                        <tr><td>5-7 Jun</td><td>🇲🇨 GP de Mónaco</td><td>7:00 AM</td></tr>
+                        <tr><td>12-14 Jun</td><td>🇪🇸 Spanish GP</td><td>7:00 AM</td></tr>
+                        <tr><td>26-28 Jun</td><td>🇦🇹 Austrian GP</td><td>7:00 AM</td></tr>
+                        <tr><td>3-5 Jul</td><td>🇬🇧 British GP</td><td>8:00 AM</td></tr>
+                        <tr><td>17-19 Jul</td><td>🇧🇪 GP de Bélgica</td><td>7:00 AM</td></tr>
+                        <tr><td>24-26 Jul</td><td>🇭🇺 Hungarian GP</td><td>7:00 AM</td></tr>
+                        <tr><td>21-23 Ago</td><td>🇳🇱 Dutch GP</td><td>7:00 AM</td></tr>
+                        <tr><td>4-6 Sep</td><td>🇮🇹 Italian GP</td><td>7:00 AM</td></tr>
+                        <tr><td>11-13 Sep</td><td>🇪🇸 Spanish GP (Madrig)</td><td>7:00 AM</td></tr>
+                        <tr><td>24-26 Sep</td><td>🇦🇿 Azerbaijan GP</td><td>5:00 AM</td></tr>
+                        <tr><td>9-11 Oct</td><td>🇸🇬 Singapore GP</td><td>6:00 AM</td></tr>
+                        <tr><td>23-25 Oct</td><td>🇺🇸 United States GP</td><td>2:00 PM</td></tr>
+                        <tr><td>30-1 Nov</td><td>🇲🇽 Mexico City GP</td><td>2:00 PM</td></tr>
+                        <tr><td>6-8 Nov</td><td>🇧🇷 São Paulo GP</td><td>11:00 AM</td></tr>
+                        <tr><td>19-21 Nov</td><td>🇺🇸 Las Vegas GP</td><td>10:00 PM</td></tr>
+                        <tr><td>27-29 Nov</td><td>🇶🇦 Qatar GP</td><td>10:00 AM</td></tr>
+                        <tr><td>4-6 Dic</td><td>🇦🇪 Abu Dhabi GP</td><td>7:00 AM</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. PARRILLA TÉCNICA (EQUIPOS Y MOTORES) -->
+    <div style="margin-top: 30px;">
+        <h2 style="color: #e63946; border-bottom: 2px solid #e63946; text-align: center;">🏎️ Parrilla de Salida (Equipos y Motores)</h2>
+        <table style="font-size: 0.85em;">
+            <thead>
+                <tr style="background: #222;">
+                    <th>Piloto</th><th>Nº</th><th>Motor</th><th>Equipo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Lando Norris</td><td>1</td><td>Mercedes</td><td>McLaren</td></tr>
+                <tr><td>Pierre Gasly</td><td>10</td><td>Mercedes</td><td>Alpine</td></tr>
+                <tr><td>Sergio Pérez</td><td>11</td><td>Ferrari</td><td>Cadillac</td></tr>
+                <tr><td>Kimi Antonelli</td><td>12</td><td>Mercedes</td><td>Mercedes</td></tr>
+                <tr><td>Fernando Alonso</td><td>14</td><td>Honda</td><td>Aston Martin</td></tr>
+                <tr><td>Charles Leclerc</td><td>16</td><td>Ferrari</td><td>Ferrari</td></tr>
+                <tr><td>Lance Stroll</td><td>18</td><td>Honda</td><td>Aston Martin</td></tr>
+                <tr><td>Alexander Albon</td><td>23</td><td>Mercedes</td><td>Williams</td></tr>
+                <tr><td>Nico Hülkenberg</td><td>27</td><td>Audi</td><td>Audi</td></tr>
+                <tr><td>Max Verstappen</td><td>3</td><td>Red Bull</td><td>Red Bull</td></tr>
+                <tr><td>Liam Lawson</td><td>30</td><td>Red Bull</td><td>Racing Bulls</td></tr>
+                <tr><td>Esteban Ocon</td><td>31</td><td>Ferrari</td><td>Haas</td></tr>
+                <tr><td>Jak Crawford</td><td>34</td><td>Mercedes</td><td>Aston Martin</td></tr>
+                <tr><td>Arvid Lindblad</td><td>41</td><td>Red Bull</td><td>Racing Bulls</td></tr>
+                <tr><td>Franco Colapinto</td><td>43</td><td>Mercedes</td><td>Alpine</td></tr>
+                <tr><td>Lewis Hamilton</td><td>44</td><td>Ferrari</td><td>Ferrari</td></tr>
+                <tr><td>Gabriel Bortoleto</td><td>5</td><td>Audi</td><td>Audi</td></tr>
+                <tr><td>Carlos Sainz</td><td>55</td><td>Mercedes</td><td>Williams</td></tr>
+                <tr><td>Isack Hadjar</td><td>6</td><td>Red Bull</td><td>Red Bull</td></tr>
+                <tr><td>George Russell</td><td>63</td><td>Mercedes</td><td>Mercedes</td></tr>
+                <tr><td>Valtteri Bottas</td><td>77</td><td>Ferrari</td><td>Cadillac</td></tr>
+                <tr><td>Oscar Piastri</td><td>81</td><td>Mercedes</td><td>McLaren</td></tr>
+                <tr><td>Oliver Bearman</td><td>87</td><td>Ferrari</td><td>Haas</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+
+
+    <div id="basquet" class="card-futbol contenido-otro" style="background-color: #1a1a1a; padding: 15px; border-radius: 10px;">
+    <h1 style="color: #f58220; text-align: center; margin-bottom: 20px;">NBA - Temporada 2025-26</h1>
+
+<!-- SECCIÓN DE RESULTADOS RECIENTES -->
+<div style="background-color: #1a1a1a; padding: 20px; border-radius: 10px; margin-top: 20px;">
+    <h2 style="color: #f58220; border-bottom: 2px solid #f58220; text-align: center; padding-bottom: 10px;">🔥 Resultados Playoffs (Series Cerradas)</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+        
+        <!-- Tarjeta de Resultado 1 -->
+        <div style="background: #2c3e50; padding: 15px; border-radius: 8px; border-left: 5px solid #f58220; color: white;">
+            <p style="font-size: 0.8em; color: #bdc3c7; margin-bottom: 10px;">Domingo, 3 de Mayo</p>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span>Detroit Pistons</span>
+                <span style="font-weight: bold; color: #ff9f43;">116</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span>Orlando Magic</span>
+                <span>94</span>
+            </div>
+            <div style="margin-top: 15px; text-align: center; background: rgba(0,0,0,0.3); padding: 5px; border-radius: 4px; font-size: 0.85em;">
+                🏆 <strong>DET ganó serie 4-3</strong>
+            </div>
+        </div>
+
+        <!-- Tarjeta de Resultado 2 -->
+        <div style="background: #2c3e50; padding: 15px; border-radius: 8px; border-left: 5px solid #f58220; color: white;">
+            <p style="font-size: 0.8em; color: #bdc3c7; margin-bottom: 10px;">Domingo, 3 de Mayo</p>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span>Cleveland Cavaliers</span>
+                <span style="font-weight: bold; color: #ff9f43;">114</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span>Toronto Raptors</span>
+                <span>102</span>
+            </div>
+            <div style="margin-top: 15px; text-align: center; background: rgba(0,0,0,0.3); padding: 5px; border-radius: 4px; font-size: 0.85em;">
+                🏆 <strong>CLE ganó serie 4-3</strong>
+            </div>
+        </div>
+
+        <!-- Tarjeta de Resultado 3 -->
+        <div style="background: #2c3e50; padding: 15px; border-radius: 8px; border-left: 5px solid #f58220; color: white;">
+            <p style="font-size: 0.8em; color: #bdc3c7; margin-bottom: 10px;">Sábado, 2 de Mayo</p>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span>Philadelphia 76ers</span>
+                <span style="font-weight: bold; color: #ff9f43;">109</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span>Boston Celtics</span>
+                <span>100</span>
+            </div>
+            <div style="margin-top: 15px; text-align: center; background: rgba(0,0,0,0.3); padding: 5px; border-radius: 4px; font-size: 0.85em;">
+                🏆 <strong>PHI ganó serie 4-3</strong>
+            </div>
+        </div>
+
+        <!-- Tarjeta de Resultado 4 -->
+        <div style="background: #2c3e50; padding: 15px; border-radius: 8px; border-left: 5px solid #f58220; color: white;">
+            <p style="font-size: 0.8em; color: #bdc3c7; margin-bottom: 10px;">Viernes, 1 de Mayo</p>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span>L.A. Lakers</span>
+                <span style="font-weight: bold; color: #ff9f43;">98</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span>Houston Rockets</span>
+                <span>78</span>
+            </div>
+            <div style="margin-top: 15px; text-align: center; background: rgba(0,0,0,0.3); padding: 5px; border-radius: 4px; font-size: 0.85em;">
+                🏆 <strong>LAL ganó serie 4-2</strong>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    <!-- CONFERENCIA DEL ESTE -->
+    <div style="margin-bottom: 30px;">
+        <h2 style="color: #f58220; border-bottom: 2px solid #f58220; padding-bottom: 5px;">🏀 Conferencia Este</h2>
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; color: white; font-size: 12px;">
+                <thead>
+                    <tr style="background-color: #34495e; color: #f58220;">
+                        <th style="padding: 10px; border: 1px solid #444;">Pos</th>
+                        <th style="padding: 10px; border: 1px solid #444; text-align: left;">Equipo</th>
+                        <th style="padding: 10px; border: 1px solid #444;">G-P</th>
+                        <th style="padding: 10px; border: 1px solid #444;">PCT</th>
+                        <th style="padding: 10px; border: 1px solid #444;">LOCAL</th>
+                        <th style="padding: 10px; border: 1px solid #444;">R</th>
+                    </tr>
+                </thead>
+                <tbody style="text-align: center;">
+                    <tr style="background-color: rgba(245, 130, 32, 0.2);"><td>1</td><td style="text-align: left;">Detroit Pistons</td><td>60-22</td><td>.732</td><td>31-9</td><td>G3</td></tr>
+                    <tr style="background-color: #222;"><td>2</td><td style="text-align: left;">Boston Celtics</td><td>56-26</td><td>.683</td><td>30-11</td><td>G2</td></tr>
+                    <tr style="background-color: #222;"><td>3</td><td style="text-align: left;">New York Knicks</td><td>53-29</td><td>.646</td><td>30-10</td><td>P1</td></tr>
+                    <tr style="background-color: #222;"><td>4</td><td style="text-align: left;">Cleveland Cavaliers</td><td>52-30</td><td>.634</td><td>27-14</td><td>G1</td></tr>
+                    <tr style="background-color: #222;"><td>5</td><td style="text-align: left;">Toronto Raptors</td><td>46-36</td><td>.561</td><td>24-17</td><td>G1</td></tr>
+                    <tr style="background-color: #222;"><td>6</td><td style="text-align: left;">Atlanta Hawks</td><td>46-36</td><td>.561</td><td>24-17</td><td>P1</td></tr>
+                    <tr style="background-color: #222;"><td>7</td><td style="text-align: left;">Philadelphia 76ers</td><td>45-37</td><td>.549</td><td>23-18</td><td>G2</td></tr>
+                    <tr style="background-color: #222;"><td>8</td><td style="text-align: left;">Orlando Magic</td><td>45-37</td><td>.549</td><td>25-15</td><td>P1</td></tr>
+                    <tr style="background-color: #222;"><td>9</td><td style="text-align: left;">Charlotte Hornets</td><td>44-38</td><td>.537</td><td>21-20</td><td>G1</td></tr>
+                    <tr style="background-color: #222;"><td>10</td><td style="text-align: left;">Miami Heat</td><td>43-39</td><td>.524</td><td>26-15</td><td>G2</td></tr>
+                    <tr style="background-color: #333;"><td>11</td><td style="text-align: left;">Milwaukee Bucks</td><td>32-50</td><td>.390</td><td>19-22</td><td>P1</td></tr>
+                    <tr style="background-color: #333;"><td>12</td><td style="text-align: left;">Chicago Bulls</td><td>31-51</td><td>.378</td><td>18-23</td><td>P2</td></tr>
+                    <tr style="background-color: #333;"><td>13</td><td style="text-align: left;">Brooklyn Nets</td><td>20-62</td><td>.244</td><td>12-29</td><td>P3</td></tr>
+                    <tr style="background-color: #333;"><td>14</td><td style="text-align: left;">Indiana Pacers</td><td>19-63</td><td>.232</td><td>11-30</td><td>P2</td></tr>
+                    <tr style="background-color: #333;"><td>15</td><td style="text-align: left;">Washington Wizards</td><td>17-65</td><td>.207</td><td>11-30</td><td>P10</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CONFERENCIA DEL OESTE -->
+    <div>
+        <h2 style="color: #f58220; border-bottom: 2px solid #f58220; padding-bottom: 5px;">🏀 Conferencia Oeste</h2>
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; color: white; font-size: 12px;">
+                <thead>
+                    <tr style="background-color: #34495e; color: #f58220;">
+                        <th style="padding: 10px; border: 1px solid #444;">Pos</th>
+                        <th style="padding: 10px; border: 1px solid #444; text-align: left;">Equipo</th>
+                        <th style="padding: 10px; border: 1px solid #444;">G-P</th>
+                        <th style="padding: 10px; border: 1px solid #444;">PCT</th>
+                        <th style="padding: 10px; border: 1px solid #444;">LOCAL</th>
+                        <th style="padding: 10px; border: 1px solid #444;">R</th>
+                    </tr>
+                </thead>
+                <tbody style="text-align: center;">
+                    <tr style="background-color: rgba(245, 130, 32, 0.2);"><td>1</td><td style="text-align: left;">OKC Thunder</td><td>64-18</td><td>.780</td><td>34-7</td><td>P2</td></tr>
+                    <tr style="background-color: #222;"><td>2</td><td style="text-align: left;">San Antonio Spurs</td><td>62-20</td><td>.756</td><td>32-8</td><td>P1</td></tr>
+                    <tr style="background-color: #222;"><td>3</td><td style="text-align: left;">Denver Nuggets</td><td>54-28</td><td>.659</td><td>28-13</td><td>G12</td></tr>
+                    <tr style="background-color: #222;"><td>4</td><td style="text-align: left;">L.A. Lakers</td><td>53-29</td><td>.646</td><td>28-13</td><td>G3</td></tr>
+                    <tr style="background-color: #222;"><td>5</td><td style="text-align: left;">Houston Rockets</td><td>52-30</td><td>.634</td><td>30-11</td><td>G1</td></tr>
+                    <tr style="background-color: #222;"><td>6</td><td style="text-align: left;">Minnesota Timberwolves</td><td>49-33</td><td>.598</td><td>26-15</td><td>G2</td></tr>
+                    <tr style="background-color: #222;"><td>7</td><td style="text-align: left;">Portland Trail Blazers</td><td>42-40</td><td>.512</td><td>24-17</td><td>G2</td></tr>
+                    <tr style="background-color: #222;"><td>8</td><td style="text-align: left;">Phoenix Suns</td><td>45-37</td><td>.549</td><td>25-16</td><td>G1</td></tr>
+                    <tr style="background-color: #222;"><td>9</td><td style="text-align: left;">LA Clippers</td><td>42-40</td><td>.512</td><td>23-18</td><td>G1</td></tr>
+                    <tr style="background-color: #222;"><td>10</td><td style="text-align: left;">Golden State Warriors</td><td>37-45</td><td>.451</td><td>22-19</td><td>P3</td></tr>
+                    <tr style="background-color: #333;"><td>11</td><td style="text-align: left;">New Orleans Pelicans</td><td>26-56</td><td>.317</td><td>17-24</td><td>P2</td></tr>
+                    <tr style="background-color: #333;"><td>12</td><td style="text-align: left;">Dallas Mavericks</td><td>26-56</td><td>.317</td><td>16-25</td><td>G1</td></tr>
+                    <tr style="background-color: #333;"><td>13</td><td style="text-align: left;">Memphis Grizzlies</td><td>25-57</td><td>.305</td><td>13-27</td><td>P8</td></tr>
+                    <tr style="background-color: #333;"><td>14</td><td style="text-align: left;">Sacramento Kings</td><td>22-60</td><td>.268</td><td>15-26</td><td>P1</td></tr>
+                    <tr style="background-color: #333;"><td>15</td><td style="text-align: left;">Utah Jazz</td><td>22-60</td><td>.268</td><td>14-27</td><td>P1</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div id="nfl" class="card-futbol contenido-otro" style="background-color: #1a1a1a; padding: 20px; border-radius: 10px; color: white;">
+    <h1 style="color: #f58220; text-align: center; margin-bottom: 25px;">NFL - Resumen Temporada 2025-26</h1>
+
+    <!-- SECCIÓN: SUPER BOWL LXI -->
+    <div style="background: #2c3e50; padding: 20px; border-radius: 8px; border-left: 5px solid #003594; margin-bottom: 30px;">
+        <p style="font-size: 0.9em; color: #bdc3c7; margin-bottom: 5px;">Domingo, 8 de Febrero, 2026 - Levi's Stadium</p>
+        <h2 style="color: #f58220; margin-top: 0;">🏆 Super Bowl LXI</h2>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+            <div style="text-align: center;">
+                <span style="font-size: 1.2em; display: block; font-weight: bold;">Seahawks</span>
+                <span style="color: #bdc3c7;">(14-3)</span>
+            </div>
+            <div style="font-size: 2.5em; font-weight: bold; color: #f58220;">29 - 13</div>
+            <div style="text-align: center;">
+                <span style="font-size: 1.2em; display: block; font-weight: bold;">Patriots</span>
+                <span style="color: #bdc3c7;">(14-3)</span>
+            </div>
+        </div>
+        <div style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 5px; margin-top: 10px; font-size: 0.85em;">
+            <strong>Líderes del Juego:</strong><br>
+            • Pase: D. Maye (NE) - 295 YDS, 2 TD<br>
+            • Acarreo: K. Walker III (SEA) - 135 YDS<br>
+            • Recepción: M. Hollins (NE) - 78 YDS, 1 TD
+        </div>
+    </div>
+
+    <!-- SECCIÓN: PRO BOWL GAMES -->
+    <div style="background: #2c3e50; padding: 15px; border-radius: 8px; margin-bottom: 30px; border-left: 5px solid #f58220;">
+        <p style="font-size: 0.8em; color: #bdc3c7;">Martes, 3 de Febrero, 2026</p>
+        <h3 style="margin: 5px 0; color: white;">🏈 Pro Bowl Games</h3>
+        <div style="display: flex; justify-content: space-around; font-size: 1.1em; padding-top: 10px;">
+            <span>🔵 <strong>NFC: 66</strong></span>
+            <span>🔴 <strong>AFC: 52</strong></span>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: LÍDERES DE ESTADÍSTICAS -->
+    <h2 style="color: #f58220; border-bottom: 2px solid #f58220; padding-bottom: 5px;">📊 Líderes Estadísticos 2025</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 15px;">
+        
+        <!-- Líderes de Pase -->
+        <div style="background: #34495e; padding: 15px; border-radius: 8px;">
+            <h4 style="color: #f58220; margin-top: 0;">Pasando (YDS)</h4>
+            <ul style="list-style: none; padding: 0; font-size: 0.9em; line-height: 1.8;">
+                <li>1. <strong>Matthew Stafford</strong> (LAR) - 4,707</li>
+                <li>2. <strong>Jared Goff</strong> (DET) - 4,564</li>
+                <li>3. <strong>Dak Prescott</strong> (DAL) - 4,552</li>
+                <li>4. <strong>Drake Maye</strong> (NE) - 4,394</li>
+                <li>5. <strong>Sam Darnold</strong> (SEA) - 4,048</li>
+            </ul>
+        </div>
+
+        <!-- Líderes de Correo -->
+        <div style="background: #34495e; padding: 15px; border-radius: 8px;">
+            <h4 style="color: #f58220; margin-top: 0;">Corriendo (YDS)</h4>
+            <ul style="list-style: none; padding: 0; font-size: 0.9em; line-height: 1.8;">
+                <li>1. <strong>James Cook III</strong> (BUF) - 1,621</li>
+                <li>2. <strong>Derrick Henry</strong> (BAL) - 1,595</li>
+                <li>3. <strong>Jonathan Taylor</strong> (IND) - 1,585</li>
+                <li>4. <strong>Bijan Robinson</strong> (ATL) - 1,478</li>
+                <li>5. <strong>De'Von Achane</strong> (MIA) - 1,350</li>
+            </ul>
+        </div>
+
+        <!-- Líderes de Tacleadas -->
+        <div style="background: #34495e; padding: 15px; border-radius: 8px;">
+            <h4 style="color: #f58220; margin-top: 0;">Tacleadas (TOT)</h4>
+            <ul style="list-style: none; padding: 0; font-size: 0.9em; line-height: 1.8;">
+                <li>1. <strong>Jordyn Brooks</strong> (MIA) - 183</li>
+                <li>2. <strong>Jack Campbell</strong> (DET) - 176</li>
+                <li>3. <strong>Devin White</strong> (LV) - 174</li>
+                <li>4. <strong>Cedric Gray</strong> (TEN) - 164</li>
+                <li>5. <strong>Bobby Wagner</strong> (WSH) - 162</li>
+            </ul>
+        </div>
+
+        <!-- Líderes de Capturas -->
+        <div style="background: #34495e; padding: 15px; border-radius: 8px;">
+            <h4 style="color: #f58220; margin-top: 0;">Capturas (SACK)</h4>
+            <ul style="list-style: none; padding: 0; font-size: 0.9em; line-height: 1.8;">
+                <li>1. <strong>Myles Garrett</strong> (CLE) - 23.0</li>
+                <li>2. <strong>Brian Burns</strong> (NYG) - 16.5</li>
+                <li>3. <strong>Danielle Hunter</strong> (HOU) - 15.0</li>
+                <li>4. <strong>Aidan Hutchinson</strong> (DET) - 14.5</li>
+                <li>5. <strong>Nik Bonitto</strong> (DEN) - 14.0</li>
+            </ul>
+        </div>
+        
+    </div>
+</div>
+
+
+<script>
+
+function filtrarOtros(id, btn) {
+    // Oculta todos los contenidos de la sección otros
+    document.querySelectorAll('.contenido-otro').forEach(t => t.style.display = 'none');
+    // Muestra el seleccionado
+    document.getElementById(id).style.display = 'block';
+    // Quita la clase activa de los botones de "otros" y se la pone al clicado
+    document.querySelectorAll('.btn-otro').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+    function mostrarDeporte(id) {
+        document.querySelectorAll('.seccion-deporte').forEach(s => s.classList.remove('activa'));
+        document.getElementById(id).classList.add('activa');
+    }
+    function filtrarLiga(id, btn) {
+        document.querySelectorAll('.tabla-contenido').forEach(t => t.style.display = 'none');
+        document.getElementById(id).style.display = 'block';
+        document.querySelectorAll('.btn-liga').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+</script>
+</body>
+</html>
